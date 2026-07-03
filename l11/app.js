@@ -3,8 +3,7 @@ import express from 'express'; //ES6 module syntax
 //we cannot use import export in common js which is default module system in node.js. we can use import export in ES6 module system. To use ES6 module system we need to add "type":"module" in package.json file.
 import dotenv from 'dotenv';
 import bodyParser from 'body-parser'; //body-parser is a middleware that parses the incoming request body and makes it available under req.body property. It is used to parse the request body in JSON format. We can use express.json() middleware instead of body-parser. But we need to use body-parser if we want to parse the request body in urlencoded format. So we need to add app.use(bodyParser.urlencoded({extended:true})) before the route handler.
-
-//so we change type commonjs to module in package.json file. Now we can use import export in our project.
+import userRoutes from './routes/user.js'; 
 
 dotenv.config(); //dotenv.config() method loads the environment variables from the .env file into process.env. It reads the .env file, parses its contents, and sets the corresponding key-value pairs as environment variables that can be accessed throughout the application using process.env.VARIABLE_NAME.
 const app=express();
@@ -13,8 +12,9 @@ const PORT=process.env.PORT || 3000; //process.env.PORT is the environment varia
 
 app.use(express.json()); //express.json() middleware is used to parse the incoming request body in JSON format. It makes the parsed data available under req.body property. We need to use this middleware before the route handler.
 app.use(bodyParser.urlencoded({extended:true})); //body-parser middleware is used to parse the incoming request body in urlencoded format. It makes the parsed data available under req.body property. We need to use this middleware before the route handler.
+app.use('/api/v1/user', userRoutes); ///api/v1/user/register and /api/v1/user/login are the routes that we defined in user.js file. We need to use this middleware before the route handler.
 
-app.post('/api/v1/user/register',(req,res)=>{
+/*app.post('/api/v1/user/register',(req,res)=>{
     const {name,email,password}=req.body;
     //we can access the request body using req.body. But we need to use express.json() middleware to parse the request body. So we need to add app.use(express.json()) before the route handler.
     console.log(name,email,password);
@@ -23,6 +23,18 @@ app.post('/api/v1/user/register',(req,res)=>{
         message:'user registered successfully'
     })
 });
+
+app.post('/api/v1/user/login',(req,res)=>{
+    const {name,email,password}=req.body;
+    //we can access the request body using req.body. But we need to use express.json() middleware to parse the request body. So we need to add app.use(express.json()) before the route handler.
+    console.log(name,email,password);
+    res.status(200).json({
+        success:true,
+        message:'user logged in successfully'
+    })
+});*/
+
+//save data in database
 
 app.listen(process.env.PORT,()=>{
     console.log(`server is running on port ${process.env.PORT}`);

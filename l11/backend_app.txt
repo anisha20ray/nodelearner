@@ -1,0 +1,7 @@
+app.js-------->create only server
+controllers--->business logic(login/signup/get product)
+routes-------->api's
+database------>database connection
+model/schema-->model schema/blueprint
+middleware---->middleware(authentication/authorization)
+config-------->configation settings of application

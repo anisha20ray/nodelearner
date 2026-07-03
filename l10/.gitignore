@@ -1,1 +1,2 @@
 node_modules
+package-lock.json //necessary to ignore package-lock.json file because it is automatically generated when we install the dependencies. It is used to lock the versions of the dependencies. It is not necessary to include it in the version control system because it can be generated automatically when we run npm install command.
